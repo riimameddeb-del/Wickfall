@@ -19,6 +19,7 @@ public class AudioManager : MonoBehaviour
     [SerializeField] private AudioClip sonMortJoueur;   // le golem meurt
     [SerializeField] private AudioClip sonBrasero;      // un brasero s'allume
     [SerializeField] private AudioClip sonGoutte;       // une goutte est ramassée
+    [SerializeField] private AudioClip sonTir;          // le golem tire
 
     [SerializeField, Range(0f, 1f)] private float volumeEffets = 0.8f;
 
@@ -112,6 +113,11 @@ public class AudioManager : MonoBehaviour
     public static void JouerGoutte()
     {
         if (Instance != null) Instance.Jouer(Instance.sonGoutte);
+    }
+
+    public static void JouerTir()
+    {
+        if (Instance != null) Instance.Jouer(Instance.sonTir);
     }
 
     void OnDestroy()

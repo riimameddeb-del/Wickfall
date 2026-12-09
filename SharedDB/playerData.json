@@ -1,0 +1,14 @@
+{
+    "playerId": "Player01",
+    "currentScene": "Region_1",
+    "lastCompletedLevel": 0,
+    "isGameCompleted": false,
+    "transform": {
+        "positionX": 5.0,
+        "positionY": 2.0,
+        "rotationX": 0.0,
+        "rotationY": 0.0,
+        "scaleX": 1.417199969291687,
+        "scaleY": 1.417199969291687
+    }
+}

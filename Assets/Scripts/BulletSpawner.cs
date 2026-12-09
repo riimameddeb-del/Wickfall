@@ -9,6 +9,8 @@ public class BulletSpawner : MonoBehaviour
 {
     [Header("Bullet Settings")]
     public GameObject bulletPrefab;
+    [Tooltip("Objet vide enfant du Joueur, placé au bout du canon (côté droit). Laisse vide pour utiliser Position Canon.")]
+    public Transform firePoint;
     public float bulletSpeed = 10f;
 
     [Header("Temps minimum entre deux tirs, en secondes")]
@@ -17,7 +19,7 @@ public class BulletSpawner : MonoBehaviour
     [Header("Moment du flash dans l'animation (la balle part à cet instant)")]
     public float delaiAvantBalle = 0.2f;
 
-    [Header("Position du bout du canon par rapport au golem (côté droit)")]
+    [Header("Position du canon si pas de firePoint (côté droit)")]
     public Vector2 positionCanon = new Vector2(0.6f, 0.4f);
 
     JoueurDeplacement mouvement;
@@ -74,10 +76,17 @@ public class BulletSpawner : MonoBehaviour
 
         float sens = droite ? 1f : -1f;
         Vector2 direction = new Vector2(sens, 0f);
-        Vector2 depart = (Vector2)transform.position + new Vector2(positionCanon.x * sens, positionCanon.y);
+        // Le golem se retourne avec flipX (son Transform ne tourne pas) :
+        // on prend la position du firePoint côté droit, et on l'inverse pour la gauche
+        Vector2 canon = positionCanon;
+        if (firePoint != null) canon = firePoint.position - transform.position;
+        Vector2 depart = (Vector2)transform.position + new Vector2(Mathf.Abs(canon.x) * sens, canon.y);
 
         // Le sprite de la balle regarde vers la droite : on le retourne pour la gauche
         Quaternion rotation = droite ? Quaternion.identity : Quaternion.Euler(0f, 0f, 180f);
+
+        // Son du tir, au moment du flash
+        AudioManager.JouerTir();
 
         // Clone et fait apparaître la balle
         GameObject bullet = Instantiate(bulletPrefab, depart, rotation);
@@ -95,7 +104,8 @@ public class BulletSpawner : MonoBehaviour
     {
         Gizmos.color = Color.yellow;
         Vector3 p = transform.position;
-        Gizmos.DrawWireSphere(p + new Vector3(positionCanon.x, positionCanon.y, 0f), 0.08f);
-        Gizmos.DrawWireSphere(p + new Vector3(-positionCanon.x, positionCanon.y, 0f), 0.08f);
+        Vector2 canon = firePoint != null ? (Vector2)(firePoint.position - p) : positionCanon;
+        Gizmos.DrawWireSphere(p + new Vector3(Mathf.Abs(canon.x), canon.y, 0f), 0.08f);
+        Gizmos.DrawWireSphere(p + new Vector3(-Mathf.Abs(canon.x), canon.y, 0f), 0.08f);
     }
 }

@@ -1590,6 +1590,7 @@ GameObject:
   - component: {fileID: 682260508}
   - component: {fileID: 682260509}
   - component: {fileID: 682260510}
+  - component: {fileID: 682260511}
   m_Layer: 0
   m_Name: Joueur
   m_TagString: Player
@@ -1609,7 +1610,8 @@ Transform:
   m_LocalPosition: {x: 0, y: 0.017041, z: 0}
   m_LocalScale: {x: 1.400893, y: 1.400893, z: 1.400893}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 949742915}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &682260503
@@ -1757,7 +1759,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::JoueurDeplacement
   vitesse: 4
-  profilRegardeAGauche: 1
+  profilRegardeAGauche: 0
   regard: {x: 0, y: -1}
   dureeAttaque: 0.25
   dureeTir: 0.45
@@ -1876,6 +1878,24 @@ MonoBehaviour:
   portee: 0.8
   rayonAttaque: 0.8
   delai: 0.5
+--- !u!114 &682260511
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 682260501}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a062dbe9da963a54494d7fc48317c4ad, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BulletSpawner
+  bulletPrefab: {fileID: 707258069158644419, guid: 7d695747dbd1fbd46b98d5366a90c925, type: 3}
+  firePoint: {fileID: 949742915}
+  bulletSpeed: 10
+  delaiTir: 0.42
+  delaiAvantBalle: 0.17
+  positionCanon: {x: 0.6, y: 0.4}
 --- !u!1 &836770063
 GameObject:
   m_ObjectHideFlags: 0
@@ -2430,6 +2450,37 @@ RectTransform:
   m_AnchoredPosition: {x: -5, y: 0}
   m_SizeDelta: {x: -20, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!1 &949742914
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 949742915}
+  m_Layer: 0
+  m_Name: FirePoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &949742915
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 949742914}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.309, y: 0.138, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 682260502}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &985012214
 GameObject:
   m_ObjectHideFlags: 0
@@ -2653,6 +2704,10 @@ PrefabInstance:
     - target: {fileID: 3846355725079814832, guid: 982960f74c52e854a86871757494649a, type: 3}
       propertyPath: m_Name
       value: Ennemi (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 3846355725079814832, guid: 982960f74c52e854a86871757494649a, type: 3}
+      propertyPath: m_TagString
+      value: Enemy
       objectReference: {fileID: 0}
     - target: {fileID: 5842341769862917835, guid: 982960f74c52e854a86871757494649a, type: 3}
       propertyPath: m_LocalPosition.x
@@ -2957,6 +3012,10 @@ PrefabInstance:
     - target: {fileID: 3846355725079814832, guid: 982960f74c52e854a86871757494649a, type: 3}
       propertyPath: m_Name
       value: Ennemi (2)
+      objectReference: {fileID: 0}
+    - target: {fileID: 3846355725079814832, guid: 982960f74c52e854a86871757494649a, type: 3}
+      propertyPath: m_TagString
+      value: Enemy
       objectReference: {fileID: 0}
     - target: {fileID: 5842341769862917835, guid: 982960f74c52e854a86871757494649a, type: 3}
       propertyPath: m_LocalPosition.x
@@ -5929,6 +5988,7 @@ MonoBehaviour:
   sonMortJoueur: {fileID: 8300000, guid: bbe5f1cfd0421894685a54b6becfbb39, type: 3}
   sonBrasero: {fileID: 8300000, guid: 125cf2c1427d3ce45820014c817b6b3d, type: 3}
   sonGoutte: {fileID: 8300000, guid: 11d7182ce82cb484297f67488d76f242, type: 3}
+  sonTir: {fileID: 8300000, guid: d71cb8e72fc0cb6449b99b1d904cb6d4, type: 3}
   volumeEffets: 0.2
 --- !u!4 &1343298052
 Transform:
@@ -8443,6 +8503,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Ennemi (3)
       objectReference: {fileID: 0}
+    - target: {fileID: 3846355725079814832, guid: 982960f74c52e854a86871757494649a, type: 3}
+      propertyPath: m_TagString
+      value: Enemy
+      objectReference: {fileID: 0}
     - target: {fileID: 5842341769862917835, guid: 982960f74c52e854a86871757494649a, type: 3}
       propertyPath: m_LocalPosition.x
       value: 7.3
@@ -8710,6 +8774,10 @@ PrefabInstance:
     - target: {fileID: 3846355725079814832, guid: 982960f74c52e854a86871757494649a, type: 3}
       propertyPath: m_Name
       value: Ennemi
+      objectReference: {fileID: 0}
+    - target: {fileID: 3846355725079814832, guid: 982960f74c52e854a86871757494649a, type: 3}
+      propertyPath: m_TagString
+      value: Enemy
       objectReference: {fileID: 0}
     - target: {fileID: 5842341769862917835, guid: 982960f74c52e854a86871757494649a, type: 3}
       propertyPath: m_LocalPosition.x
