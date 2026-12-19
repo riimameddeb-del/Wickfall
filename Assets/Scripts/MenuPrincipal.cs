@@ -23,8 +23,9 @@ public class MenuPrincipal : MonoBehaviour
         Time.timeScale = 1f;
         AudioListener.volume = 1f; // plus de réglage global : seule la musique change
 
+        // Continuer est grisé s'il n'y a pas de sauvegarde dans le fichier JSON
         if (boutonContinuer != null)
-            boutonContinuer.interactable = PlayerPrefs.HasKey(GameManager.CleSauvegarde);
+            boutonContinuer.interactable = ASauvegarde();
 
         // Le slider affiche le volume déjà choisi (sans déclencher de changement)
         if (sliderMusique != null)
@@ -35,12 +36,25 @@ public class MenuPrincipal : MonoBehaviour
     public void Jouer()
     {
         PlayerPrefs.DeleteKey(GameManager.CleSauvegarde);
+
+        // Nouvelle partie : la progression repart du niveau 1
+        if (PlayerDataManager.Instance != null)
+            PlayerDataManager.Instance.NouvellePartie(nomSceneJeu);
+
         FonduScene.ChargerScene(nomSceneJeu);
     }
 
     // Reprend au dernier niveau atteint
     public void Continuer()
     {
+        // Récupère la scène et le Transform dans le fichier JSON (avec fondu)
+        if (ASauvegarde())
+        {
+            PlayerDataManager.Instance.ContinueGame();
+            return;
+        }
+
+        // Secours : ancienne sauvegarde (début du dernier niveau atteint)
         int index = PlayerPrefs.GetInt(GameManager.CleSauvegarde, -1);
 
         if (index < 1 || index >= SceneManager.sceneCountInBuildSettings)
@@ -51,6 +65,15 @@ public class MenuPrincipal : MonoBehaviour
 
         string nom = System.IO.Path.GetFileNameWithoutExtension(SceneUtility.GetScenePathByBuildIndex(index));
         FonduScene.ChargerScene(nom);
+    }
+
+    private bool ASauvegarde()
+    {
+        if (PlayerDataManager.Instance == null) return false;
+        if (!PlayerDataManager.Instance.LoadData()) return false;
+        PlayerData data = PlayerDataManager.Instance.GetPlayerData();
+        return data != null && !string.IsNullOrEmpty(data.playerId)
+            && !string.IsNullOrEmpty(data.currentScene);
     }
 
     public void OuvrirOptions()

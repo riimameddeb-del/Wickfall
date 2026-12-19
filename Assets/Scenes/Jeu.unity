@@ -1591,6 +1591,7 @@ GameObject:
   - component: {fileID: 682260509}
   - component: {fileID: 682260510}
   - component: {fileID: 682260511}
+  - component: {fileID: 682260512}
   m_Layer: 0
   m_Name: Joueur
   m_TagString: Player
@@ -1896,6 +1897,19 @@ MonoBehaviour:
   delaiTir: 0.42
   delaiAvantBalle: 0.17
   positionCanon: {x: 0.6, y: 0.4}
+--- !u!114 &682260512
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 682260501}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d15f69542839a7c4f98e00a380f66639, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerSaver
+  saveInterval: 2
 --- !u!1 &836770063
 GameObject:
   m_ObjectHideFlags: 0

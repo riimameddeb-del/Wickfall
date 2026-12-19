@@ -88,6 +88,11 @@ public class GameManager : MonoBehaviour
         if (!fini && ennemisTues >= ennemisTotal && braserosAllumes >= braserosTotal)
         {
             fini = true;
+
+            // Progression : ce niveau est terminé (numéro = index dans Build Profiles)
+            if (PlayerDataManager.Instance != null)
+                PlayerDataManager.Instance.NiveauTermine(SceneManager.GetActiveScene().buildIndex);
+
             Invoke(nameof(Gagner), 1f); // petite pause avant l'écran de victoire
         }
     }
